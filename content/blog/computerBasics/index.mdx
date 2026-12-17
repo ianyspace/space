@@ -17,30 +17,9 @@ HTTP（HyperText Transfer Protocol）是**应用层**协议，基于 TCP（HTTP/
 
 一次完整的 HTTP 通信：客户端发起 TCP 连接 → 发送请求报文 → 服务端返回响应报文 → （可能）关闭连接。
 
-#### 请求报文结构
+#### 通信流程与报文结构
 
-```
-POST /api/order HTTP/1.1          ← 请求行：方法 + 路径 + 协议版本
-Host: api.example.com             ← 请求头开始
-Content-Type: application/json
-Content-Length: 42
-Authorization: Bearer eyJhbGci...
-Cookie: sessionId=abc123
-                                  ← 空行（头与体的分界，必须有）
-{"id":1001,"amount":99.00}        ← 请求体
-```
-
-#### 响应报文结构
-
-```
-HTTP/1.1 200 OK                   ← 状态行
-Content-Type: application/json
-Content-Length: 88
-Set-Cookie: sessionId=abc123; HttpOnly
-Cache-Control: max-age=3600
-                                  ← 空行
-{"code":0,"data":{...}}           ← 响应体
-```
+<http-message-figure></http-message-figure>
 
 #### 高频请求头
 
@@ -115,6 +94,8 @@ Cache-Control: max-age=3600
 
 #### ⭐⭐ HTTP 版本演进
 
+<http-version-figure></http-version-figure>
+
 | 版本 | 核心变化 | 遗留问题 |
 |------|---------|---------|
 | HTTP/1.0 | 每次请求新建 TCP 连接，请求完即关 | 连接开销大 |
@@ -128,12 +109,7 @@ Cache-Control: max-age=3600
 
 #### ⭐ HTTP 缓存机制
 
-```
-请求 → 检查强缓存（不发请求）→ 命中则 200 from disk/memory cache
-                            → 未命中 → 带条件发请求（协商缓存）
-                                      → 304 Not Modified（用本地副本）
-                                      → 200 + 新内容
-```
+<http-cache-figure></http-cache-figure>
 
 **强缓存**（不与服务器交互）：
 

@@ -1,0 +1,207 @@
+.httpc {
+  --httpc-text: var(--textNormal);
+  --httpc-muted: color-mix(in srgb, var(--textNormal) 62%, transparent);
+  --httpc-panel-bg: color-mix(in srgb, var(--textNormal) 6%, transparent);
+  --httpc-panel-border: var(--hr);
+  --httpc-card-bg: color-mix(in srgb, var(--textNormal) 4%, transparent);
+
+  --httpc-rose: #c62f5f;
+  --httpc-rose-bg: rgba(198, 47, 95, 0.12);
+  --httpc-orange: #cf7a1e;
+  --httpc-orange-bg: rgba(207, 122, 30, 0.12);
+  --httpc-blue: #3d76b8;
+  --httpc-blue-bg: rgba(61, 118, 184, 0.12);
+  --httpc-green: #2d8a5b;
+  --httpc-green-bg: rgba(45, 138, 91, 0.12);
+
+  --httpc-accent: var(--httpc-blue);
+  --httpc-accent-bg: var(--httpc-blue-bg);
+  --httpc-accent-ink: #ffffff;
+
+  margin: 1.5rem 0 2rem;
+  font-family: var(--systemFont, sans-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--httpc-text);
+}
+
+:global(body.dark) .httpc {
+  --httpc-rose: #ffa7c4;
+  --httpc-rose-bg: rgba(255, 167, 196, 0.16);
+  --httpc-orange: #f0a35a;
+  --httpc-orange-bg: rgba(240, 163, 90, 0.16);
+  --httpc-blue: #82aaff;
+  --httpc-blue-bg: rgba(130, 170, 255, 0.16);
+  --httpc-green: #6fd3a2;
+  --httpc-green-bg: rgba(111, 211, 162, 0.16);
+  --httpc-accent-ink: #241016;
+}
+
+.httpc-start-row {
+  display: flex;
+  justify-content: center;
+}
+
+.httpc-start {
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--httpc-panel-bg);
+  border: 1px solid color-mix(in srgb, var(--textNormal) 28%, transparent);
+}
+
+.httpc-down {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--httpc-muted);
+  padding: 7px 0;
+}
+
+.httpc-stage {
+  padding: 14px;
+  background: var(--httpc-card-bg);
+  border: 1px solid var(--httpc-panel-border);
+  border-left: 3px solid var(--httpc-accent);
+  border-radius: 10px;
+}
+
+.httpc-stage-strong {
+  --httpc-accent: var(--httpc-blue);
+  --httpc-accent-bg: var(--httpc-blue-bg);
+}
+
+.httpc-stage-nego {
+  --httpc-accent: var(--httpc-orange);
+  --httpc-accent-bg: var(--httpc-orange-bg);
+}
+
+.httpc-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.httpc-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--httpc-accent);
+  color: var(--httpc-accent-ink);
+}
+
+.httpc-stage-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.httpc-stage-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--httpc-accent-bg);
+  color: var(--httpc-accent);
+}
+
+.httpc-stage-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--httpc-muted);
+}
+
+.httpc-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.httpc-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--httpc-panel-bg);
+  border: 1px solid var(--httpc-panel-border);
+}
+
+.httpc-cond {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.httpc-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--httpc-muted);
+}
+
+.httpc-result strong {
+  font-size: 12px;
+  color: var(--httpc-text);
+}
+
+.httpc-branch-hit {
+  background: var(--httpc-green-bg);
+  border-color: var(--httpc-green);
+
+  .httpc-cond,
+  .httpc-result strong {
+    color: var(--httpc-green);
+  }
+}
+
+.httpc-branch-miss {
+  border-style: dashed;
+  border-color: var(--httpc-orange);
+
+  .httpc-cond {
+    color: var(--httpc-orange);
+  }
+}
+
+.httpc-branch-update {
+  background: var(--httpc-rose-bg);
+  border-color: var(--httpc-rose);
+
+  .httpc-cond,
+  .httpc-result strong {
+    color: var(--httpc-rose);
+  }
+}
+
+.httpc-summary {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--httpc-panel-bg);
+  border-left: 3px solid var(--httpc-orange);
+  border-radius: 0 6px 6px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.httpc-summary strong {
+  color: var(--httpc-orange);
+}
+
+.httpc-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}

@@ -1,0 +1,233 @@
+.httpv {
+  --httpv-text: var(--textNormal);
+  --httpv-muted: color-mix(in srgb, var(--textNormal) 62%, transparent);
+  --httpv-panel-bg: color-mix(in srgb, var(--textNormal) 6%, transparent);
+  --httpv-panel-border: var(--hr);
+  --httpv-card-bg: color-mix(in srgb, var(--textNormal) 4%, transparent);
+
+  --httpv-rose: #c62f5f;
+  --httpv-rose-bg: rgba(198, 47, 95, 0.12);
+  --httpv-orange: #cf7a1e;
+  --httpv-orange-bg: rgba(207, 122, 30, 0.12);
+  --httpv-blue: #3d76b8;
+  --httpv-blue-bg: rgba(61, 118, 184, 0.12);
+  --httpv-green: #2d8a5b;
+  --httpv-green-bg: rgba(45, 138, 91, 0.12);
+
+  --httpv-accent: var(--httpv-blue);
+  --httpv-accent-bg: var(--httpv-blue-bg);
+  --httpv-accent-ink: #ffffff;
+
+  margin: 1.5rem 0 2rem;
+  font-family: var(--systemFont, sans-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--httpv-text);
+}
+
+:global(body.dark) .httpv {
+  --httpv-rose: #ffa7c4;
+  --httpv-rose-bg: rgba(255, 167, 196, 0.16);
+  --httpv-orange: #f0a35a;
+  --httpv-orange-bg: rgba(240, 163, 90, 0.16);
+  --httpv-blue: #82aaff;
+  --httpv-blue-bg: rgba(130, 170, 255, 0.16);
+  --httpv-green: #6fd3a2;
+  --httpv-green-bg: rgba(111, 211, 162, 0.16);
+  --httpv-accent-ink: #241016;
+}
+
+.httpv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.httpv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+  background: var(--httpv-card-bg);
+  border: 1px solid var(--httpv-panel-border);
+  border-radius: 10px;
+}
+
+.httpv-v10 {
+  --httpv-accent: var(--httpv-muted);
+  --httpv-accent-bg: var(--httpv-panel-bg);
+}
+
+.httpv-v11 {
+  --httpv-accent: var(--httpv-orange);
+  --httpv-accent-bg: var(--httpv-orange-bg);
+}
+
+.httpv-v2 {
+  --httpv-accent: var(--httpv-blue);
+  --httpv-accent-bg: var(--httpv-blue-bg);
+}
+
+.httpv-v3 {
+  --httpv-accent: var(--httpv-rose);
+  --httpv-accent-bg: var(--httpv-rose-bg);
+}
+
+.httpv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.httpv-ver {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--httpv-accent);
+}
+
+.httpv-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--httpv-accent-bg);
+  color: var(--httpv-accent);
+}
+
+.httpv-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--httpv-muted);
+}
+
+.httpv-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  background: var(--httpv-panel-bg);
+  border-radius: 8px;
+}
+
+.httpv-lane {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.httpv-lane-name {
+  flex: none;
+  width: 52px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--httpv-muted);
+}
+
+.httpv-track {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.httpv-blk {
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.httpv-blk-hs,
+.httpv-blk-close {
+  background: var(--httpv-card-bg);
+  border-color: var(--httpv-panel-border);
+  color: var(--httpv-muted);
+}
+
+.httpv-blk-s1 {
+  background: var(--httpv-blue-bg);
+  color: var(--httpv-blue);
+  border-color: var(--httpv-blue);
+}
+
+.httpv-blk-s2 {
+  background: var(--httpv-orange-bg);
+  color: var(--httpv-orange);
+  border-color: var(--httpv-orange);
+}
+
+.httpv-blk-wait {
+  background: var(--httpv-orange-bg);
+  color: var(--httpv-orange);
+  border: 1px dashed var(--httpv-orange);
+}
+
+.httpv-blk-loss {
+  background: var(--httpv-rose);
+  color: var(--httpv-accent-ink);
+  border-color: var(--httpv-rose);
+}
+
+.httpv-blk-block {
+  background: var(--httpv-rose-bg);
+  color: var(--httpv-rose);
+  border: 1px dashed var(--httpv-rose);
+}
+
+.httpv-blk-ok {
+  background: var(--httpv-green-bg);
+  color: var(--httpv-green);
+  border-color: var(--httpv-green);
+}
+
+.httpv-hint-row {
+  font-size: 11px;
+  color: var(--httpv-muted);
+  padding-left: 58px;
+}
+
+.httpv-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--httpv-panel-border);
+  font-size: 12px;
+  color: var(--httpv-muted);
+}
+
+.httpv-foot strong {
+  color: var(--httpv-text);
+}
+
+.httpv-foot-ok strong {
+  color: var(--httpv-green);
+}
+
+.httpv-summary {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--httpm-panel-bg, var(--httpv-panel-bg));
+  border-left: 3px solid var(--httpv-blue);
+  border-radius: 0 6px 6px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.httpv-summary strong {
+  color: var(--httpv-blue);
+}
+
+.httpv-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.6;
+}
